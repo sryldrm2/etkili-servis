@@ -86,6 +86,25 @@ export default function RootLayout({
             gtag('config', 'AW-17824332582');
           `}
         </Script>
+        {/* Google Ads Dönüşüm Fonksiyonu */}
+<Script id="google-ads-conversion" strategy="afterInteractive">
+  {`
+    function gtag_report_conversion(url) {
+      var callback = function () {
+        if (typeof(url) != 'undefined') {
+          window.location = url;
+        }
+      };
+      gtag('event', 'conversion', {
+          'send_to': 'AW-17824332582/hW_gCJyni9kbEKb2prNC',
+          'value': 1.0,
+          'currency': 'TRY',
+          'event_callback': callback
+      });
+      return false;
+    }
+  `}
+</Script>
         {/* LocalBusiness Schema Markup */}
         <Script
           id="local-business-schema"
