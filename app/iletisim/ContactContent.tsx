@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { submitContactForm, type ContactFormData } from '@/app/actions/contact'
+import { phones } from '@/data/contact'
 
 // Fonksiyon ismini page.tsx ile uyumlu hale getirdik
 export default function ContactContent() {
@@ -83,12 +84,15 @@ export default function ContactContent() {
                   <div>
                     <h3 className="text-primary-dark font-bold mb-1 text-lg">Telefon</h3>
                     <div className="flex flex-col space-y-2">
-                      <a href="tel:05354182431" className="text-primary-dark font-semibold text-xl hover:text-primary-lightest transition-colors">
-                        0535 418 24 31
-                      </a>
-                      <a href="tel:05051915357" className="text-primary-dark font-semibold text-xl hover:text-primary-lightest transition-colors">
-                        0505 191 53 57
-                      </a>
+                      {phones.map((phone) => (
+                        <a
+                          key={phone.tel}
+                          href={phone.tel}
+                          className="text-primary-dark font-semibold text-xl hover:text-primary-lightest transition-colors whitespace-nowrap"
+                        >
+                          {phone.display}
+                        </a>
+                      ))}
                     </div>
                   </div>
                 </div>

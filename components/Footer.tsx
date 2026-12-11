@@ -1,9 +1,11 @@
 import Link from 'next/link'
+import { phones } from '@/data/contact'
 
 export default function Footer() {
   return (
     <footer className="bg-primary-darkest border-t border-white/20 mt-auto">
-      <div className="container mx-auto px-4 py-12">
+      {/* Mobilde alttaki sabit arama barı footer'ın son satırlarını kapatmasın diye ekstra alt boşluk */}
+      <div className="container mx-auto px-4 pt-12 pb-36 md:pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Col 1: Brand */}
           <div>
@@ -99,24 +101,18 @@ export default function Footer() {
                 <span>Merve Mah. Sait Sok. No:18/A Sancaktepe/İstanbul</span>
               </li>
               <li className="flex flex-col space-y-2">
-                <a
-                  href="tel:05354182431"
-                  className="flex items-center space-x-2 hover:text-white transition-colors group"
-                >
-                  <svg className="w-5 h-5 flex-shrink-0 text-primary-lightest" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                  </svg>
-                  <span className="text-lg font-bold text-white">0535 418 24 31</span>
-                </a>
-                <a
-                  href="tel:05051915357"
-                  className="flex items-center space-x-2 hover:text-white transition-colors group"
-                >
-                  <svg className="w-5 h-5 flex-shrink-0 text-primary-lightest" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                  </svg>
-                  <span className="text-lg font-bold text-white">0505 191 53 57</span>
-                </a>
+                {phones.map((phone) => (
+                  <a
+                    key={phone.tel}
+                    href={phone.tel}
+                    className="flex items-center space-x-2 hover:text-white transition-colors group"
+                  >
+                    <svg className="w-5 h-5 flex-shrink-0 text-primary-lightest" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                    <span className="text-lg font-bold text-white whitespace-nowrap">{phone.display}</span>
+                  </a>
+                ))}
               </li>
               <li className="flex items-center space-x-2">
                 <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

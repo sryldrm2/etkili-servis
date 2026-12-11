@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { references } from '@/data/references'
 import ReferenceCard from '@/components/ReferenceCard'
+import { phones } from '@/data/contact'
 
 export default function Referanslar() {
   return (
@@ -31,25 +32,23 @@ export default function Referanslar() {
           <p className="text-gray-200 mb-6 max-w-2xl mx-auto">
             Siz de referanslarımız arasında yer almak için bize ulaşın.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          {/* 4 buton: mobilde alt alta, tablette 2x2, geniş ekranda tek sıra */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
             <Link
               href="/iletisim"
-              className="bg-primary-lightest text-white font-bold px-8 py-3 rounded-lg hover:bg-primary-lightest/90 transition-colors shadow-md text-center"
+              className="bg-primary-lightest text-white font-bold px-6 py-3 rounded-lg hover:bg-primary-lightest/90 transition-colors shadow-md text-center whitespace-nowrap"
             >
               İletişime Geç
             </Link>
-            <a
-              href="tel:05354182431"
-              className="bg-primary-lightest text-white font-bold px-8 py-3 rounded-lg hover:bg-primary-lightest/90 transition-colors shadow-md"
-            >
-              0535 418 24 31
-            </a>
-            <a
-              href="tel:05051915357"
-              className="bg-primary-lightest text-white font-bold px-8 py-3 rounded-lg hover:bg-primary-lightest/90 transition-colors shadow-md"
-            >
-              0505 191 53 57
-            </a>
+            {phones.map((phone) => (
+              <a
+                key={phone.tel}
+                href={phone.tel}
+                className="bg-primary-lightest text-white font-bold px-6 py-3 rounded-lg hover:bg-primary-lightest/90 transition-colors shadow-md text-center whitespace-nowrap"
+              >
+                {phone.display}
+              </a>
+            ))}
           </div>
         </div>
       </div>

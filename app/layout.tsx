@@ -6,6 +6,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import StickyCallButton from '@/components/StickyCallButton'
 import WhatsAppButton from '@/components/WhatsAppButton'
+import { phones } from '@/data/contact'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -117,7 +118,7 @@ export default function RootLayout({
               "name": "Etkili Servis",
               "image": "https://etkiliendustriyelservisi.com/brands/logo.png",
               "url": "https://etkiliendustriyelservisi.com/",
-              "telephone": ["+905354182431", "+905051915357"],
+              "telephone": phones.map((p) => p.e164),
               "email": "info@etkiliendustriyelservisi.com",
               "address": {
                 "@type": "PostalAddress",

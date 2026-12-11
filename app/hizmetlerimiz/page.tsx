@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Metadata } from 'next'
 import { allServices } from '@/data/services'
 import ServiceCard from '@/components/ServiceCard'
+import { phones } from '@/data/contact'
 
 export const metadata: Metadata = {
   title: 'Hizmetlerimiz | Etkili Servis Endüstriyel Mutfak Teknik Desteği',
@@ -49,19 +50,21 @@ export default function Hizmetlerimiz() {
           <p className="text-gray-200 mb-8 max-w-2xl mx-auto text-lg">
             Arızalı cihazınız için hemen randevu oluşturun, <strong>Etkili Servis</strong> farkıyla cihazınızı yerinde tamir edelim.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="tel:05354182431"
-              className="bg-primary-lightest text-white font-bold px-8 py-4 rounded-xl hover:bg-white hover:text-primary-dark transition-all shadow-md text-lg flex items-center justify-center"
-            >
-              0535 418 24 31
-            </a>
-            <a
-              href="tel:05051915357"
-              className="bg-white text-primary-dark font-bold px-8 py-4 rounded-xl hover:bg-primary-lightest hover:text-white transition-all shadow-md text-lg flex items-center justify-center"
-            >
-              0505 191 53 57
-            </a>
+          {/* 4 buton: mobilde alt alta, tablette 2x2, geniş ekranda tek sıra */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+            {phones.map((phone, i) => (
+              <a
+                key={phone.tel}
+                href={phone.tel}
+                className={`${
+                  i === 0
+                    ? 'bg-primary-lightest text-white hover:bg-white hover:text-primary-dark'
+                    : 'bg-white text-primary-dark hover:bg-primary-lightest hover:text-white'
+                } font-bold px-6 py-4 rounded-xl transition-all shadow-md text-lg flex items-center justify-center whitespace-nowrap`}
+              >
+                {phone.display}
+              </a>
+            ))}
             <Link
               href="/iletisim"
               className="bg-transparent border-2 border-white text-white font-bold px-8 py-4 rounded-xl hover:bg-white hover:text-primary-dark transition-all text-lg flex items-center justify-center"
