@@ -34,12 +34,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-
-
-
-
-
-
-
-
-
+# kod dışı dosyalar (repoya girmesin)
+/Claude outputs/
+/PROJE_RAPORU.md
